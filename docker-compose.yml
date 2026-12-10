@@ -39,5 +39,18 @@ services:
       - api
     restart: always
 
+  admin:
+    build: ./admin
+    container_name: admin
+    env_file:
+      - ./admin/.env
+    ports:
+      - "127.0.0.1:4173:4173"
+    expose:
+      - "4173"
+    depends_on:
+      - api
+    restart: always
+
 volumes:
   pgdata:
