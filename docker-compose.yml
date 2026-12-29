@@ -52,5 +52,15 @@ services:
       - api
     restart: always
 
+  telegram-price-bot:
+    build: ./telegram-price-bot
+    container_name: telegram-price-bot
+    init: true
+    env_file:
+      - ./telegram-price-bot/.env
+    volumes:
+      - ./telegram-price-bot/xray.json:/app/xray.json:ro
+    restart: always
+
 volumes:
   pgdata:
