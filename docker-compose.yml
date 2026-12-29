@@ -61,6 +61,12 @@ services:
     volumes:
       - ./telegram-price-bot/xray.json:/app/xray.json:ro
     restart: always
+    # Own network, so the bot cannot reach postgres or the other services.
+    networks:
+      - price-bot
 
 volumes:
   pgdata:
+
+networks:
+  price-bot:
